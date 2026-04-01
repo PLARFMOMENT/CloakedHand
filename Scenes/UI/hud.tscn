@@ -1,0 +1,149 @@
+[gd_scene load_steps=11 format=3 uid="uid://dtljse371k2xn"]
+
+[ext_resource type="Script" uid="uid://b8er7hpysi27h" path="res://Scripts/hud.gd" id="1_ny26j"]
+[ext_resource type="Texture2D" uid="uid://bwyur1ej2kqy7" path="res://Sprites/Cards/nocard.png" id="1_sprlj"]
+[ext_resource type="Texture2D" uid="uid://bakt6kwjtpvvr" path="res://Sprites/LevelStuff/soup_ui.png" id="3_8glcj"]
+[ext_resource type="FontFile" uid="uid://crr5apb8ya850" path="res://Misc/Kenney High.ttf" id="3_fdl0h"]
+[ext_resource type="Texture2D" uid="uid://d0t1oxk5ia2w6" path="res://Sprites/LevelStuff/deck_ui.png" id="4_vsu76"]
+[ext_resource type="FontFile" uid="uid://g0snxxth7vao" path="res://Misc/Kenney Mini.ttf" id="6_ux5h0"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_mqf2c"]
+font = ExtResource("6_ux5h0")
+font_size = 17
+font_color = Color(0.737255, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8glcj"]
+font = ExtResource("3_fdl0h")
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_vsu76"]
+font = ExtResource("3_fdl0h")
+font_size = 23
+
+[sub_resource type="LabelSettings" id="LabelSettings_ux5h0"]
+font = ExtResource("3_fdl0h")
+font_size = 21
+
+[node name="CanvasLayer" type="CanvasLayer"]
+script = ExtResource("1_ny26j")
+
+[node name="Card1Texture" type="TextureRect" parent="."]
+texture_filter = 1
+offset_left = 15.0001
+offset_top = 7.0
+offset_right = 95.0001
+offset_bottom = 103.0
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_sprlj")
+
+[node name="Card2Texture" type="TextureRect" parent="."]
+texture_filter = 1
+offset_left = 15.0001
+offset_top = 97.0
+offset_right = 95.0001
+offset_bottom = 193.0
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_sprlj")
+
+[node name="Card3Texture" type="TextureRect" parent="."]
+texture_filter = 1
+offset_left = 15.0001
+offset_top = 187.0
+offset_right = 95.0001
+offset_bottom = 283.0
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_sprlj")
+
+[node name="Card4Texture" type="TextureRect" parent="."]
+texture_filter = 1
+offset_left = 15.0001
+offset_top = 277.0
+offset_right = 95.0001
+offset_bottom = 373.0
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_sprlj")
+
+[node name="HomewreckerTexture" type="TextureRect" parent="."]
+texture_filter = 1
+offset_left = 121.0
+offset_top = 8.0
+offset_right = 161.0
+offset_bottom = 48.0
+
+[node name="HomeLabel" type="Label" parent="."]
+texture_filter = 1
+offset_left = 214.0
+offset_top = 13.0
+offset_right = 335.0
+offset_bottom = 94.0
+label_settings = SubResource("LabelSettings_mqf2c")
+
+[node name="Card1Uses" type="Label" parent="."]
+texture_filter = 1
+offset_left = 88.0
+offset_top = 30.0
+offset_right = 138.0
+offset_bottom = 55.0
+text = "1"
+label_settings = SubResource("LabelSettings_8glcj")
+
+[node name="Card2Uses" type="Label" parent="."]
+texture_filter = 1
+offset_left = 88.0
+offset_top = 121.0
+offset_right = 138.0
+offset_bottom = 149.0
+text = "2"
+label_settings = SubResource("LabelSettings_8glcj")
+
+[node name="Card3Uses" type="Label" parent="."]
+texture_filter = 1
+offset_left = 88.0
+offset_top = 209.0
+offset_right = 138.0
+offset_bottom = 237.0
+text = "3"
+label_settings = SubResource("LabelSettings_8glcj")
+
+[node name="Card4Uses" type="Label" parent="."]
+texture_filter = 1
+offset_left = 88.0
+offset_top = 296.0
+offset_right = 138.0
+offset_bottom = 324.0
+text = "4"
+label_settings = SubResource("LabelSettings_8glcj")
+
+[node name="SoupLabel" type="Label" parent="."]
+offset_left = 600.0
+offset_top = 15.0
+offset_right = 643.0
+offset_bottom = 38.0
+label_settings = SubResource("LabelSettings_vsu76")
+
+[node name="SoupTexture" type="TextureRect" parent="SoupLabel"]
+texture_filter = 1
+layout_mode = 0
+offset_left = -38.0
+offset_top = -5.0
+offset_right = 2.0
+offset_bottom = 43.0
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("3_8glcj")
+
+[node name="DeckLabel" type="Label" parent="."]
+offset_left = 519.0
+offset_top = 16.0
+offset_right = 559.0
+offset_bottom = 39.0
+label_settings = SubResource("LabelSettings_ux5h0")
+
+[node name="DeckTexture" type="TextureRect" parent="DeckLabel"]
+texture_filter = 1
+layout_mode = 0
+offset_left = -51.0
+offset_top = -10.0
+offset_right = 13.0
+offset_bottom = 54.0
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("4_vsu76")

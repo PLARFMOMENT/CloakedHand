@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cif4w8ukqd127"
+path="res://.godot/imported/house-dizzy.mp3-b6837f066292bf8b46a96e1134b54685.mp3str"
+
+[deps]
+
+source_file="res://Audio/Sounds/House Sounds/house-dizzy.mp3"
+dest_files=["res://.godot/imported/house-dizzy.mp3-b6837f066292bf8b46a96e1134b54685.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://cc3ie7042hcd3"]
+
+[ext_resource type="PackedScene" uid="uid://df8xm3sebbrvs" path="res://Scenes/player.tscn" id="1_jjgbg"]
+
+[node name="Main" type="Node2D"]
+
+[node name="Player" parent="." groups=["Player"] instance=ExtResource("1_jjgbg")]
+
+[node name="Area" type="Node2D" parent="." groups=["Area"]]

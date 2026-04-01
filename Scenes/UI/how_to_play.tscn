@@ -1,0 +1,69 @@
+[gd_scene load_steps=16 format=3 uid="uid://ch781gbmo1g2d"]
+
+[ext_resource type="Texture2D" uid="uid://c42vj3tmctfib" path="res://Sprites/Misc/how_to_play.png" id="1_23ib0"]
+[ext_resource type="Script" uid="uid://8utr5ofhs7ni" path="res://Scripts/how_to_play.gd" id="1_ufirb"]
+[ext_resource type="Texture2D" uid="uid://b5467tabt60hy" path="res://Sprites/Misc/mouse.png" id="2_pwo0l"]
+[ext_resource type="FontFile" uid="uid://crr5apb8ya850" path="res://Misc/Kenney High.ttf" id="3_ufirb"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5ryy8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0g8wc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ifrvg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8b7o0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ua34x"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_abvdx"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ecist"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ci4fw"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4fdli"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7vuxk"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ipxf7"]
+
+[node name="CanvasLayer" type="CanvasLayer"]
+script = ExtResource("1_ufirb")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_right = 640.0
+offset_bottom = 360.0
+texture = ExtResource("1_23ib0")
+expand_mode = 1
+
+[node name="MouseRect" type="TextureRect" parent="."]
+offset_left = 597.0
+offset_top = 321.0
+offset_right = 649.0
+offset_bottom = 376.0
+rotation = 3.25504
+texture = ExtResource("2_pwo0l")
+expand_mode = 1
+
+[node name="Button" type="Button" parent="."]
+texture_filter = 1
+offset_left = 519.0
+offset_top = 314.0
+offset_right = 627.0
+offset_bottom = 349.0
+theme_override_fonts/font = ExtResource("3_ufirb")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5ryy8")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_0g8wc")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_ifrvg")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_8b7o0")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_ua34x")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_abvdx")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_ecist")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_ci4fw")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_4fdli")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_7vuxk")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ipxf7")
+text = "CONTINUE"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

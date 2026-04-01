@@ -1,0 +1,70 @@
+[gd_scene load_steps=11 format=3 uid="uid://dhdogflkef7ea"]
+
+[ext_resource type="Script" uid="uid://bakul3w6fm5as" path="res://Scripts/shop.gd" id="1_72iwd"]
+[ext_resource type="Texture2D" uid="uid://bukvq20rhb5pv" path="res://Sprites/Shop/flush.png" id="1_e7rdd"]
+[ext_resource type="Texture2D" uid="uid://bqixnmyyj7us2" path="res://Sprites/Shop/soupshack.png" id="2_blqjs"]
+[ext_resource type="PackedScene" uid="uid://bmxi385l6dv5o" path="res://Scenes/UI/shop_ui.tscn" id="4_crnal"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fgaav"]
+atlas = ExtResource("1_e7rdd")
+region = Rect2(0, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6lah5"]
+atlas = ExtResource("1_e7rdd")
+region = Rect2(48, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gmb2m"]
+atlas = ExtResource("1_e7rdd")
+region = Rect2(96, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8kdgp"]
+atlas = ExtResource("1_e7rdd")
+region = Rect2(144, 0, 48, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_myf4l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fgaav")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6lah5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gmb2m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8kdgp")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p5a0g"]
+size = Vector2(45, 35)
+
+[node name="Area2D" type="Area2D"]
+script = ExtResource("1_72iwd")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_myf4l")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.246021
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(28, -7)
+texture = ExtResource("2_blqjs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(6.5, -2)
+shape = SubResource("RectangleShape2D_p5a0g")
+
+[node name="ShopUI" parent="." instance=ExtResource("4_crnal")]
+visible = false
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]

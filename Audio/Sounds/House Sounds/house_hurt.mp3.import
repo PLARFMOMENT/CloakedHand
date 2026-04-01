@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dyxf43iqblplm"
+path="res://.godot/imported/house_hurt.mp3-3ee10927b092a4da0fda6426fb7659dd.mp3str"
+
+[deps]
+
+source_file="res://Audio/Sounds/House Sounds/house_hurt.mp3"
+dest_files=["res://.godot/imported/house_hurt.mp3-3ee10927b092a4da0fda6426fb7659dd.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

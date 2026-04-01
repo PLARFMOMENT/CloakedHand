@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c8mv68jpsk0te"
+path="res://.godot/imported/your did it.mp3-c7d47fb3f53f77a21305eec99d67b5aa.mp3str"
+
+[deps]
+
+source_file="res://Audio/Music/your did it.mp3"
+dest_files=["res://.godot/imported/your did it.mp3-c7d47fb3f53f77a21305eec99d67b5aa.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,285 @@
+[gd_scene load_steps=12 format=3 uid="uid://bmxi385l6dv5o"]
+
+[ext_resource type="Script" uid="uid://cywm51pprqmo3" path="res://Scripts/shop_ui.gd" id="1_ksn61"]
+[ext_resource type="FontFile" uid="uid://crr5apb8ya850" path="res://Misc/Kenney High.ttf" id="2_6hyjo"]
+[ext_resource type="Texture2D" uid="uid://bwyur1ej2kqy7" path="res://Sprites/Cards/nocard.png" id="3_xwb05"]
+[ext_resource type="Texture2D" uid="uid://x2vy0fevll5t" path="res://Sprites/LevelStuff/soup.png" id="4_ocftj"]
+[ext_resource type="Texture2D" uid="uid://bakt6kwjtpvvr" path="res://Sprites/LevelStuff/soup_ui.png" id="5_uc064"]
+[ext_resource type="AudioStream" uid="uid://bkhfa25amyjte" path="res://Audio/Sounds/card_purchased.mp3" id="6_5smyu"]
+
+[sub_resource type="Theme" id="Theme_xwb05"]
+default_font = ExtResource("2_6hyjo")
+default_font_size = 31
+
+[sub_resource type="LabelSettings" id="LabelSettings_uc064"]
+font = ExtResource("2_6hyjo")
+font_size = 26
+
+[sub_resource type="LabelSettings" id="LabelSettings_xwb05"]
+font = ExtResource("2_6hyjo")
+font_size = 22
+
+[sub_resource type="LabelSettings" id="LabelSettings_5smyu"]
+font = ExtResource("2_6hyjo")
+font_size = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_ocftj"]
+font = ExtResource("2_6hyjo")
+font_size = 21
+
+[node name="ShopUI" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_ksn61")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 639.0
+offset_bottom = 360.0
+color = Color(0.0941176, 0.227451, 0.180392, 0.831373)
+
+[node name="LeaveButton" type="Button" parent="."]
+texture_filter = 1
+offset_left = 404.0
+offset_top = 257.0
+offset_right = 504.0
+offset_bottom = 299.0
+theme = SubResource("Theme_xwb05")
+theme_override_colors/font_color = Color(0.895946, 2.64719e-06, 1.54018e-06, 1)
+theme_override_colors/font_focus_color = Color(0.93357, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.470588, 0, 0, 1)
+text = "Leave"
+
+[node name="PurchaseButton" type="Button" parent="."]
+texture_filter = 1
+offset_left = 403.0
+offset_top = 203.0
+offset_right = 514.0
+offset_bottom = 245.0
+theme = SubResource("Theme_xwb05")
+theme_override_colors/font_color = Color(0.0823529, 0.854902, 0.309804, 1)
+theme_override_colors/font_focus_color = Color(0.0823529, 0.854902, 0.309804, 1)
+theme_override_colors/font_pressed_color = Color(0.0442149, 0.486478, 0.166069, 1)
+text = "PURCHASE"
+
+[node name="CardHolder" type="TextureRect" parent="."]
+texture_filter = 1
+offset_left = 53.0
+offset_top = 49.0
+offset_right = 133.0
+offset_bottom = 145.0
+texture = ExtResource("3_xwb05")
+
+[node name="Card1Price" type="Label" parent="."]
+texture_filter = 1
+offset_left = 93.0
+offset_top = 154.0
+offset_right = 115.0
+offset_bottom = 178.0
+text = "0"
+label_settings = SubResource("LabelSettings_uc064")
+
+[node name="SoupIcon" type="TextureRect" parent="Card1Price"]
+layout_mode = 0
+offset_left = -28.0
+offset_top = -1.0
+offset_right = -6.0
+offset_bottom = 26.0
+texture = ExtResource("4_ocftj")
+
+[node name="CardHolder2" type="TextureRect" parent="."]
+texture_filter = 1
+offset_left = 167.0
+offset_top = 50.0
+offset_right = 247.0
+offset_bottom = 146.0
+texture = ExtResource("3_xwb05")
+
+[node name="Card2Price" type="Label" parent="."]
+texture_filter = 1
+offset_left = 207.0
+offset_top = 155.0
+offset_right = 229.0
+offset_bottom = 179.0
+text = "0"
+label_settings = SubResource("LabelSettings_uc064")
+
+[node name="SoupIcon" type="TextureRect" parent="Card2Price"]
+layout_mode = 0
+offset_left = -28.0
+offset_top = -1.0
+offset_right = -6.0
+offset_bottom = 26.0
+texture = ExtResource("4_ocftj")
+
+[node name="CardHolder3" type="TextureRect" parent="."]
+texture_filter = 1
+offset_left = 284.0
+offset_top = 50.0
+offset_right = 364.0
+offset_bottom = 146.0
+texture = ExtResource("3_xwb05")
+
+[node name="Card3Price" type="Label" parent="."]
+texture_filter = 1
+offset_left = 324.0
+offset_top = 155.0
+offset_right = 346.0
+offset_bottom = 179.0
+text = "0"
+label_settings = SubResource("LabelSettings_uc064")
+
+[node name="SoupIcon" type="TextureRect" parent="Card3Price"]
+layout_mode = 0
+offset_left = -28.0
+offset_top = -1.0
+offset_right = -6.0
+offset_bottom = 26.0
+texture = ExtResource("4_ocftj")
+
+[node name="CardHolder4" type="TextureRect" parent="."]
+texture_filter = 1
+offset_left = 401.0
+offset_top = 50.0
+offset_right = 481.0
+offset_bottom = 146.0
+texture = ExtResource("3_xwb05")
+
+[node name="Card4Price" type="Label" parent="."]
+texture_filter = 1
+offset_left = 441.0
+offset_top = 155.0
+offset_right = 463.0
+offset_bottom = 179.0
+text = "0"
+label_settings = SubResource("LabelSettings_uc064")
+
+[node name="SoupIcon" type="TextureRect" parent="Card4Price"]
+layout_mode = 0
+offset_left = -28.0
+offset_top = -1.0
+offset_right = -6.0
+offset_bottom = 26.0
+texture = ExtResource("4_ocftj")
+
+[node name="CardHolder5" type="TextureRect" parent="."]
+texture_filter = 1
+offset_left = 53.0
+offset_top = 203.0
+offset_right = 133.0
+offset_bottom = 299.0
+texture = ExtResource("3_xwb05")
+
+[node name="Card5Price" type="Label" parent="."]
+texture_filter = 1
+offset_left = 93.0
+offset_top = 308.0
+offset_right = 115.0
+offset_bottom = 332.0
+text = "0"
+label_settings = SubResource("LabelSettings_uc064")
+
+[node name="SoupIcon" type="TextureRect" parent="Card5Price"]
+layout_mode = 0
+offset_left = -28.0
+offset_top = -1.0
+offset_right = -6.0
+offset_bottom = 26.0
+texture = ExtResource("4_ocftj")
+
+[node name="CardHolder6" type="TextureRect" parent="."]
+texture_filter = 1
+offset_left = 167.0
+offset_top = 203.0
+offset_right = 247.0
+offset_bottom = 299.0
+texture = ExtResource("3_xwb05")
+
+[node name="Card6Price" type="Label" parent="."]
+texture_filter = 1
+offset_left = 207.0
+offset_top = 308.0
+offset_right = 229.0
+offset_bottom = 332.0
+text = "0"
+label_settings = SubResource("LabelSettings_uc064")
+
+[node name="SoupIcon" type="TextureRect" parent="Card6Price"]
+layout_mode = 0
+offset_left = -28.0
+offset_top = -1.0
+offset_right = -6.0
+offset_bottom = 26.0
+texture = ExtResource("4_ocftj")
+
+[node name="CardHolder7" type="TextureRect" parent="."]
+texture_filter = 1
+offset_left = 284.0
+offset_top = 203.0
+offset_right = 364.0
+offset_bottom = 299.0
+texture = ExtResource("3_xwb05")
+
+[node name="Card7Price" type="Label" parent="."]
+texture_filter = 1
+offset_left = 324.0
+offset_top = 308.0
+offset_right = 346.0
+offset_bottom = 332.0
+text = "0"
+label_settings = SubResource("LabelSettings_uc064")
+
+[node name="SoupIcon" type="TextureRect" parent="Card7Price"]
+layout_mode = 0
+offset_left = -28.0
+offset_top = -1.0
+offset_right = -6.0
+offset_bottom = 26.0
+texture = ExtResource("4_ocftj")
+
+[node name="Label" type="Label" parent="."]
+texture_filter = 1
+offset_left = 513.0
+offset_top = 16.0
+offset_right = 616.0
+offset_bottom = 39.0
+rotation = 0.0872665
+text = "Use the mouse!"
+label_settings = SubResource("LabelSettings_xwb05")
+
+[node name="SoupLabel" type="Label" parent="."]
+offset_left = 557.0
+offset_top = 87.0
+offset_right = 597.0
+offset_bottom = 110.0
+text = "x 0"
+label_settings = SubResource("LabelSettings_5smyu")
+
+[node name="SoupTexture" type="TextureRect" parent="SoupLabel"]
+texture_filter = 1
+layout_mode = 0
+offset_left = -44.0
+offset_top = -6.0
+offset_right = -4.0
+offset_bottom = 42.0
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("5_uc064")
+
+[node name="CardSelected" type="Label" parent="."]
+texture_filter = 1
+offset_left = 408.0
+offset_top = 314.0
+offset_right = 606.0
+offset_bottom = 337.0
+label_settings = SubResource("LabelSettings_ocftj")
+
+[node name="PurchaseSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_5smyu")
+
+[connection signal="pressed" from="LeaveButton" to="." method="_on_leave_button_pressed"]
+[connection signal="pressed" from="PurchaseButton" to="." method="_on_purchase_button_pressed"]
+[connection signal="gui_input" from="CardHolder" to="." method="_on_card1_clicked"]
+[connection signal="gui_input" from="CardHolder2" to="." method="_on_card2_clicked"]
+[connection signal="gui_input" from="CardHolder3" to="." method="_on_card3_clicked"]
+[connection signal="gui_input" from="CardHolder4" to="." method="_on_card4_clicked"]
+[connection signal="gui_input" from="CardHolder5" to="." method="_on_card5_clicked"]
+[connection signal="gui_input" from="CardHolder6" to="." method="_on_card6_clicked"]
+[connection signal="gui_input" from="CardHolder7" to="." method="_on_card7_clicked"]

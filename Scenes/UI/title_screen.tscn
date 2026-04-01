@@ -1,0 +1,76 @@
+[gd_scene load_steps=17 format=3 uid="uid://bweho534loc0m"]
+
+[ext_resource type="Script" uid="uid://b4xsc612kiqfm" path="res://Scripts/title_screen.gd" id="1_kyvdy"]
+[ext_resource type="Texture2D" uid="uid://jnwu4aih35ho" path="res://Sprites/Misc/cloak_title_screen.png" id="2_bnqst"]
+[ext_resource type="FontFile" uid="uid://crr5apb8ya850" path="res://Misc/Kenney High.ttf" id="3_2br5b"]
+[ext_resource type="AudioStream" uid="uid://dub6c4hilmbyd" path="res://Audio/Music/TitleScreen.mp3" id="4_bnqst"]
+[ext_resource type="AudioStream" uid="uid://bl8gii2f6lxh6" path="res://Audio/Sounds/button.mp3" id="5_2br5b"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bnqst"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2br5b"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wv540"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dsf7a"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_824g0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tjte5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_uv4ns"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nd20k"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3txao"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_28uqs"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kyvdy"]
+
+[node name="TitleScreen" type="CanvasLayer"]
+script = ExtResource("1_kyvdy")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(319.75, 180.125)
+scale = Vector2(1.60125, 1.29874)
+texture = ExtResource("2_bnqst")
+
+[node name="Button" type="Button" parent="."]
+offset_left = 264.0
+offset_top = 297.0
+offset_right = 380.0
+offset_bottom = 332.0
+theme_override_colors/font_disabled_color = Color(0.619608, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.619608, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0.619608, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.619608, 0, 0, 1)
+theme_override_colors/font_color = Color(0.619608, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.619608, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.619608, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_2br5b")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/focus = SubResource("StyleBoxEmpty_bnqst")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_2br5b")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_wv540")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_dsf7a")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_824g0")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_tjte5")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_uv4ns")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_nd20k")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_3txao")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_28uqs")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_kyvdy")
+text = "START"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_bnqst")
+volume_db = -13.0
+autoplay = true
+
+[node name="ButtonSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_2br5b")
+volume_db = -20.0
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

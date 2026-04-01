@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://d0i7la03y3m66"
+path="res://.godot/imported/house_stomp.mp3-5ba2c39b97c0040a6652717cfcd4ae49.mp3str"
+
+[deps]
+
+source_file="res://Audio/Sounds/House Sounds/house_stomp.mp3"
+dest_files=["res://.godot/imported/house_stomp.mp3-5ba2c39b97c0040a6652717cfcd4ae49.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

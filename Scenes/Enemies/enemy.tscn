@@ -1,0 +1,46 @@
+[gd_scene load_steps=6 format=3 uid="uid://dbxf2lxctjl5g"]
+
+[ext_resource type="Script" uid="uid://ch6hsjm50be5u" path="res://Scripts/enemy.gd" id="1_jcvw6"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jcvw6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rx04d"]
+size = Vector2(29, 31)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_05e1r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_71n0r"]
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+collision_layer = 8
+collision_mask = 33
+script = ExtResource("1_jcvw6")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+
+[node name="HitBox" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 9
+
+[node name="HitShape" type="CollisionShape2D" parent="HitBox"]
+shape = SubResource("CapsuleShape2D_jcvw6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1.5, 0.5)
+shape = SubResource("RectangleShape2D_rx04d")
+
+[node name="LeftCast" type="ShapeCast2D" parent="."]
+visible = false
+position = Vector2(-8, -5)
+shape = SubResource("RectangleShape2D_05e1r")
+target_position = Vector2(0, 11)
+
+[node name="RightCast" type="ShapeCast2D" parent="."]
+visible = false
+position = Vector2(11, -5)
+shape = SubResource("RectangleShape2D_71n0r")
+target_position = Vector2(0, 11)
+
+[connection signal="area_entered" from="HitBox" to="." method="_on_hit_box_area_entered"]

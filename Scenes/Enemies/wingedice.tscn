@@ -1,0 +1,122 @@
+[gd_scene load_steps=15 format=3 uid="uid://bfdkjjgfs7uqw"]
+
+[ext_resource type="Script" uid="uid://c2i6xkutx2vsg" path="res://Scripts/wingedice.gd" id="1_7v4bm"]
+[ext_resource type="Texture2D" uid="uid://kwkyk2l3jjx" path="res://Sprites/Enemies/wingedice.png" id="2_eqghd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7v4bm"]
+atlas = ExtResource("2_eqghd")
+region = Rect2(128, 0, 27, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eqghd"]
+atlas = ExtResource("2_eqghd")
+region = Rect2(160, 0, 27, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vyng2"]
+atlas = ExtResource("2_eqghd")
+region = Rect2(0, 0, 27, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kopui"]
+atlas = ExtResource("2_eqghd")
+region = Rect2(32, 0, 27, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_04fso"]
+atlas = ExtResource("2_eqghd")
+region = Rect2(64, 0, 27, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wrsa0"]
+atlas = ExtResource("2_eqghd")
+region = Rect2(96, 0, 27, 19)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ojki4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7v4bm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eqghd")
+}],
+"loop": false,
+"name": &"damaged",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vyng2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kopui")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_04fso")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wrsa0")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c2uf7"]
+size = Vector2(15, 14.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h5ta5"]
+size = Vector2(14, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ge00o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_em1c5"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_7v4bm"]
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+collision_layer = 8
+collision_mask = 37
+motion_mode = 1
+script = ExtResource("1_7v4bm")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(18.6797, 8)
+scale = Vector2(7.96797, 5.31875)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(7, -1)
+sprite_frames = SubResource("SpriteFrames_ojki4")
+autoplay = "default"
+frame = 1
+frame_progress = 0.495274
+
+[node name="HitBox" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 9
+
+[node name="HitShape" type="CollisionShape2D" parent="HitBox"]
+position = Vector2(-0.5, 1.75)
+shape = SubResource("RectangleShape2D_c2uf7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_h5ta5")
+
+[node name="LeftCast" type="ShapeCast2D" parent="."]
+scale = Vector2(0.5, 0.8)
+shape = SubResource("RectangleShape2D_ge00o")
+target_position = Vector2(-6, 0)
+
+[node name="RightCast" type="ShapeCast2D" parent="."]
+scale = Vector2(0.5, 0.8)
+shape = SubResource("RectangleShape2D_em1c5")
+target_position = Vector2(8, 0)
+
+[node name="DownCast" type="ShapeCast2D" parent="."]
+position = Vector2(-5, 3)
+shape = SubResource("SegmentShape2D_7v4bm")
+target_position = Vector2(-128, 180)
+
+[node name="SwoopTimer" type="Timer" parent="."]
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animation_finished"]
+[connection signal="area_entered" from="HitBox" to="." method="_on_hit_box_area_entered"]
+[connection signal="timeout" from="SwoopTimer" to="." method="reset_swoop"]

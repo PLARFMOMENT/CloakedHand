@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://drwwtd6lmke51"
+path="res://.godot/imported/house_death.mp3-31463da9153a9ce2d020ab99617c6031.mp3str"
+
+[deps]
+
+source_file="res://Audio/Sounds/House Sounds/house_death.mp3"
+dest_files=["res://.godot/imported/house_death.mp3-31463da9153a9ce2d020ab99617c6031.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://f7f5fai2m30d"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_ilwxx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lqhqp"]
+size = Vector2(1.00511, 1.00243)
+
+[node name="StaticBody2D" type="StaticBody2D"]
+position = Vector2(-2, 41)
+metadata/_edit_group_ = true
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="."]
+position = Vector2(6.99999, 43.084)
+scale = Vector2(800, 168.336)
+mesh = SubResource("QuadMesh_ilwxx")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(7, 42.8965)
+scale = Vector2(800, 168.336)
+shape = SubResource("RectangleShape2D_lqhqp")
+metadata/_edit_group_ = true
